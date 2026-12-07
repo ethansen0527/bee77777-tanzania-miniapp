@@ -1,0 +1,576 @@
+<!doctype html>
+<!-- STATIC DRAFT — NOT DEPLOYED. Repo pending creation by Ethan; set menu button and play address only after GitHub Pages deployment. Bot not created yet; no Bot links on this page. -->
+<html lang="sw">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light dark" />
+<link rel="icon" href="data:," />
+<title>Bee77777 Tanzania — MiniApp</title>
+<script src="https://telegram.org/js/telegram-web-app.js"></script>
+<style>
+  :root{
+    color-scheme: light dark;
+    --bg:#f4f1ea;
+    --bg-2:#ffffff;
+    --bg-3:#ece7db;
+    --text:#1c1a15;
+    --hint:#6f6a5e;
+    --line:#ddd6c6;
+    --button-bg:#1c1a15;
+    --button-text:#f7d774;
+    --accent-soft:#fdf3d3;
+    --gold:#c9a227;
+    --red:#c1272d;
+    --green:#1e7d4f;
+    --radius:14px;
+    --font: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --bg:#12100d;
+      --bg-2:#1d1a16;
+      --bg-3:#26221c;
+      --text:#f2ede1;
+      --hint:#a89f8d;
+      --line:#38332a;
+      --button-bg:#f7d774;
+      --button-text:#1c1a15;
+      --accent-soft:#2e2a1c;
+    }
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0}
+  body{
+    font-family:var(--font);
+    background:var(--bg);
+    color:var(--text);
+    -webkit-font-smoothing:antialiased;
+    overflow-x:hidden;
+  }
+  a{color:inherit}
+  .wrap{max-width:520px;margin:0 auto;padding:0 16px 32px}
+
+  /* ---------- Hero ---------- */
+  .hero{
+    margin:0 -16px;
+    padding:22px 20px 20px;
+    background:#171410;
+    color:#f5efdf;
+    border-bottom:3px solid var(--gold);
+  }
+  .hero-top{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+  .flag{font-size:13px;font-weight:700;letter-spacing:.04em;background:#006b3f;color:#fff;padding:4px 9px;border-radius:999px}
+  .hero-live{font-size:12px;color:#cbbf9e;display:flex;align-items:center;gap:6px}
+  .dot{width:7px;height:7px;border-radius:50%;background:#3ddc84;display:inline-block}
+  .hero h1{font-size:30px;line-height:1.08;margin:14px 0 6px;font-weight:800;letter-spacing:-.01em}
+  .hero h1 span{color:var(--gold)}
+  .hero p.lead{margin:0;font-size:15px;line-height:1.5;color:#d8d0ba;max-width:42ch}
+  .hero-meta{margin-top:14px;display:flex;gap:8px;flex-wrap:wrap}
+  .chip{font-size:12.5px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.14);padding:6px 10px;border-radius:999px;color:#efe8d2}
+  .hero-note{margin-top:12px;font-size:12.5px;line-height:1.55;color:#b7ad93;background:rgba(255,255,255,.06);border:1px dashed rgba(255,255,255,.22);border-radius:8px;padding:9px 11px}
+  .hero-note b{color:#efe8d2}
+
+  /* ---------- Attribution ---------- */
+  .attr{
+    margin-top:16px;
+    background:var(--bg-2);
+    border:1px solid var(--line);
+    border-radius:var(--radius);
+    padding:16px;
+  }
+  .attr-head{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
+  .attr h2{font-size:13px;text-transform:uppercase;letter-spacing:.07em;color:var(--hint);margin:0;font-weight:700}
+  .attr-status{font-size:12px;font-weight:700;padding:4px 9px;border-radius:999px;white-space:nowrap}
+  .attr-status.ok{background:#e6f4ec;color:#166b3f}
+  .attr-status.none{background:var(--bg-3);color:var(--hint)}
+  @media (prefers-color-scheme: dark){
+    .attr-status.ok{background:#173a28;color:#7fe0ab}
+  }
+  .code-big{
+    margin-top:10px;font-family:var(--mono);font-size:26px;font-weight:700;word-break:break-all;line-height:1.2;
+  }
+  .attr-grid{margin-top:14px;display:grid;grid-template-columns:.82fr 1.18fr;gap:10px}
+  .attr-item{background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:10px 12px;min-width:0}
+  .attr-item label{display:block;font-size:11px;letter-spacing:.05em;text-transform:uppercase;color:var(--hint);margin-bottom:4px;font-weight:700}
+  .attr-item strong{font-size:14px;display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .attr-item .mono{font-family:var(--mono);font-size:13px;white-space:normal;word-break:break-all}
+  .attr-note{margin:12px 0 0;font-size:13px;line-height:1.55;color:var(--hint)}
+  .attr-note b{color:var(--text)}
+
+  /* ---------- CTAs ---------- */
+  .cta-stack{margin-top:14px;display:grid;gap:10px}
+  .btn{
+    appearance:none;border:0;cursor:pointer;text-decoration:none;
+    display:flex;align-items:center;justify-content:center;gap:9px;
+    width:100%;padding:15px 16px;border-radius:12px;font-size:16px;font-weight:800;line-height:1.2;text-align:center;
+  }
+  .btn-primary{background:var(--button-bg);color:var(--button-text);box-shadow:0 6px 18px rgba(0,0,0,.18)}
+  .btn-primary:active{transform:translateY(1px)}
+  .btn-row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  @media (max-width:380px){.btn-row{grid-template-columns:1fr}}
+  .btn-secondary{background:var(--bg-2);color:var(--text);border:1.5px solid var(--text);font-size:14.5px;padding:13px 10px}
+  .btn-ghost{background:transparent;color:var(--text);border:1px solid var(--line);font-size:14.5px;padding:13px 10px}
+  .cta-hint{font-size:12.5px;color:var(--hint);text-align:center;margin:2px 0 0;line-height:1.5}
+
+  /* ---------- Sections ---------- */
+  section{margin-top:28px}
+  .sec-head{display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin-bottom:12px}
+  .sec-head h2{font-size:20px;margin:0;font-weight:800;letter-spacing:-.01em}
+  .sec-head span{font-size:12.5px;color:var(--hint);white-space:nowrap}
+
+  .game{
+    background:var(--bg-2);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;margin-bottom:12px;
+  }
+  .game-media{position:relative;background:#0f0e0c}
+  .game-media img{display:block;width:100%;height:190px;object-fit:cover;object-position:top center}
+  .rank{
+    position:absolute;top:10px;left:10px;background:#171410;color:#f7d774;font-size:12px;font-weight:800;
+    padding:5px 9px;border-radius:999px;border:1px solid rgba(247,215,116,.4)
+  }
+  .provider{
+    position:absolute;top:10px;right:10px;background:rgba(0,0,0,.72);color:#fff;font-size:12px;font-weight:700;padding:5px 9px;border-radius:999px
+  }
+  .game-placeholder{
+    height:150px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;text-align:center;padding:16px;
+    background:repeating-linear-gradient(135deg,#1d1a16 0 14px,#242019 14px 28px);color:#efe8d2;
+  }
+  .game-placeholder .big{font-size:44px;line-height:1}
+  .game-placeholder strong{font-size:15px}
+  .game-placeholder small{color:#b7ad93;font-size:12.5px;max-width:36ch;line-height:1.5}
+  .game-body{padding:14px 16px 16px}
+  .game-body h3{margin:0;font-size:18px;font-weight:800}
+  .game-body h3 .heat{float:right;font-size:12px;font-weight:700;color:var(--hint);background:var(--bg-3);padding:4px 8px;border-radius:999px}
+  .game-body p{margin:8px 0 0;font-size:14px;line-height:1.6;color:var(--hint)}
+  .game-body p b{color:var(--text)}
+  .tags{margin-top:10px;display:flex;flex-wrap:wrap;gap:6px}
+  .tag{font-size:12px;font-weight:700;background:var(--accent-soft);color:var(--text);border:1px solid var(--line);padding:4px 8px;border-radius:999px}
+  .pending-note{margin-top:10px;font-size:12.5px;line-height:1.55;background:var(--bg);border:1px dashed var(--line);border-radius:8px;padding:9px 11px;color:var(--hint)}
+  .pending-note b{color:var(--text)}
+
+  .steps{display:grid;gap:10px}
+  .step{display:flex;gap:12px;background:var(--bg-2);border:1px solid var(--line);border-radius:12px;padding:14px}
+  .step-num{flex:0 0 30px;width:30px;height:30px;border-radius:50%;background:var(--text);color:var(--bg);display:flex;align-items:center;justify-content:center;font-weight:800;font-size:14px}
+  .step h3{margin:2px 0 4px;font-size:15px}
+  .step p{margin:0;font-size:13.5px;line-height:1.55;color:var(--hint)}
+
+  /* ---------- Team / technical ---------- */
+  .panel{background:var(--bg-2);border:1px solid var(--line);border-radius:var(--radius);padding:16px;margin-bottom:12px}
+  .panel h3{margin:0 0 6px;font-size:16px;font-weight:800}
+  .panel p{margin:0 0 10px;font-size:13.5px;line-height:1.6;color:var(--hint)}
+  .panel p b, .panel li b{color:var(--text)}
+  .panel ol,.panel ul{margin:0;padding-left:20px;font-size:13.5px;line-height:1.7;color:var(--hint)}
+  table{width:100%;border-collapse:collapse;font-size:13px;margin-top:6px}
+  th,td{text-align:left;padding:9px 8px;border-bottom:1px solid var(--line);vertical-align:top;line-height:1.45}
+  th{font-size:11px;text-transform:uppercase;letter-spacing:.05em;color:var(--hint)}
+  td code, .mono-inline{font-family:var(--mono);font-size:12px;background:var(--bg-3);padding:1px 5px;border-radius:5px;word-break:break-all}
+  tr:last-child td{border-bottom:0}
+  .copy-row{display:flex;gap:8px;align-items:stretch;margin-top:10px;flex-wrap:wrap}
+  .copy-box{
+    flex:1 1 200px;font-family:var(--mono);font-size:12px;line-height:1.5;background:var(--bg);border:1px solid var(--line);
+    border-radius:8px;padding:9px 10px;word-break:break-all;color:var(--text)
+  }
+  .copy-btn{
+    appearance:none;border:1px solid var(--text);background:var(--text);color:var(--bg);font-weight:700;font-size:13px;
+    padding:9px 14px;border-radius:8px;cursor:pointer;white-space:nowrap
+  }
+  .copy-btn.done{background:var(--green);border-color:var(--green);color:#fff}
+  .checklist{list-style:none;padding:0;margin:0}
+  .checklist li{display:flex;gap:9px;padding:7px 0;border-bottom:1px solid var(--line);font-size:13.5px;line-height:1.55;color:var(--hint)}
+  .checklist li:last-child{border-bottom:0}
+  .checklist li::before{content:"○";flex:0 0 auto;color:var(--hint);font-size:14px;line-height:1.4}
+  .checklist li.done{color:var(--text)}
+  .checklist li.done::before{content:"●";color:var(--green)}
+
+  footer{margin-top:30px;border-top:1px solid var(--line);padding-top:16px;text-align:center}
+  .age{display:inline-flex;align-items:center;justify-content:center;width:38px;height:38px;border:2.5px solid var(--red);border-radius:50%;color:var(--red);font-weight:900;font-size:14px;margin-bottom:8px;background:var(--bg-2)}
+  footer p{margin:4px 0;font-size:12.5px;line-height:1.6;color:var(--hint)}
+  footer p strong{color:var(--text)}
+  .toast{
+    position:fixed;left:50%;bottom:22px;transform:translate(-50%,80px);background:#171410;color:#f7d774;font-size:13.5px;font-weight:700;
+    padding:11px 18px;border-radius:999px;opacity:0;transition:all .25s ease;z-index:50;pointer-events:none;max-width:92vw;text-align:center
+  }
+  .toast.show{transform:translate(-50%,0);opacity:1}
+
+    /* --- New-user journey (static view; live progress lives in the bot) --- */
+    .journey{margin-top:18px;background:var(--bg-2);border:1px solid var(--line);border-radius:var(--radius);padding:16px}
+    .journey h2{margin:0 0 4px;font-size:19px}
+    .journey .j-sub{color:var(--hint);font-size:13px;line-height:1.5;margin:0 0 12px}
+    .journey h3{margin:16px 0 6px;font-size:16px}
+    .journey ul{margin:6px 0;padding:0;list-style:none}
+    .journey li{padding:7px 0;border-bottom:1px dashed var(--line);font-size:14px;line-height:1.5}
+    .journey li:last-child{border-bottom:0}
+    .journey .pts{font-weight:800;color:var(--accent);white-space:nowrap}
+    .journey .j-note{font-size:12px;color:var(--hint);line-height:1.55;margin:10px 0 0}
+    .journey .j-foot{font-size:12px;color:var(--hint);line-height:1.55;margin:14px 0 0;padding-top:10px;border-top:1px solid var(--line)}
+    .journey .j-cta{margin:12px 0 4px}
+    .journey a{color:var(--accent)}
+    .game-try{margin-top:12px}
+    .game-try .btn{padding:11px 14px;font-size:14px}
+
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <!-- HERO -->
+  <header class="hero">
+    <div class="hero-top">
+      <span class="flag" style="background:#1eb53a">🇹🇿 TANZANIA</span>
+      <span class="hero-live"><span class="dot"></span> Official MiniApp (draft — not deployed) · Bot [待建]</span>
+    </div>
+    <h1>Bee77777 <span>Tanzania</span></h1>
+    <p class="lead" id="greeting">Fuata Bot kupokea shughuli za kila siku na kuingia mchezoni kwa mguso mmoja.</p>
+    <div class="hero-meta">
+      <span class="chip">⚡ Michezo ya chini ya dakika 1</span>
+      <span class="chip">🕗 Shughuli za kila siku · 20:00 (Dar es Salaam, [pending])</span>
+      <span class="chip">💱 Sarafu: TZS</span>
+    </div>
+    <div class="hero-note">Rasimu tuli — haijawekwa mtandaoni. Thamani <b>zilizopendekezwa, zinasubiri uthibitisho</b>: Bot <b>@Bee77777TanzaniaBot</b> haijaundwa bado, msimbo wa attribution <b>tanzania_ads</b> ni [拟定，待核实], na utumaji wa kila siku saa <b>20:00 (Dar es Salaam)</b> umependekezwa. Channel ya Tanzania iko hewani: https://t.me/Bee77777Tanzania. Hakuna michezo, kiasi, jackpot, kodi, viwango vya mzunguko au viwango vya amana vilivyoandikwa popote kwenye ukurasa huu — vyote ni <b>[待确认]</b>.</div>
+  </header>
+
+  <!-- ATTRIBUTION -->
+  <div class="attr" id="attrPanel">
+    <div class="attr-head">
+      <h2>Your source · Attribution</h2>
+      <span class="attr-status none" id="attrStatus">Checking…</span>
+    </div>
+    <div class="code-big" id="sourceCode">—</div>
+    <div class="attr-grid">
+      <div class="attr-item">
+        <label>Visitor</label>
+        <strong id="visitorName">Visitor</strong>
+      </div>
+      <div class="attr-item">
+        <label>First visit</label>
+        <strong class="mono" id="visitTime">—</strong>
+      </div>
+    </div>
+    <p class="attr-note">Msimbo huu ulikuja na kiungo chako (<b>startapp</b>) na ndio unaopaswa kuambatana na usajili wako na amana yako ya kwanza. Ikiwa ulikuja bila kiungo cha kampeni, unaonyeshwa kama <b>hakuna msimbo</b>. Fuata Bot kwa msimbo huo huo ili usajili wako ubaki umeunganishwa na kampeni hii.</p>
+  </div>
+
+  <!-- CTAs -->
+  <div class="cta-stack">
+    <button class="btn btn-primary" id="playBtn" type="button">🎮 Cheza sasa</button>
+    <div class="btn-row">
+      <button class="btn btn-secondary" id="followBotBtn" type="button">📢 Fuata Bot</button>
+      <button class="btn btn-ghost" id="channelBtn" type="button">📣 Jiunge na channel</button>
+    </div>
+    <p class="cta-hint">Kitufe cha Cheza kinafungua bee77777.com moja kwa moja — <b>[归因未接，裸站链]</b>. Bot haijaundwa bado, kwa hivyo “Fuata Bot” inaonyesha taarifa tu kwa sasa [待确认]. Jiunge na channel kupokea shughuli za siku.</p>
+  </div>
+
+  <!-- GAMES -->
+  <section aria-labelledby="gamesTitle">
+    <div class="sec-head">
+      <h2 id="gamesTitle">Michezo bora nchini Tanzania</h2>
+      <span>Inasubiri uthibitisho</span>
+    </div>
+
+    <article class="game">
+      <div class="game-placeholder">
+        <div class="big">🎰</div>
+        <strong>Mchezo bora 1 — [待确认]</strong>
+        <small>Inasubiri uthibitisho — KOKO atathibitisha michezo 3 bora ya Tanzania.</small>
+      </div>
+      <div class="game-body">
+        <h3>Mchezo bora 1</h3>
+        <p>Hakuna jina la mchezo, mtoa huduma au maelezo bado — hakuna kilichobuniwa hapa.</p>
+        <div class="pending-note">ℹ️ Michezo bora ya Tanzania bado <b>inasubiri uthibitisho</b> na kiongozi wa uendeshaji (KOKO). Hakuna jina la mchezo, mtoa huduma, jedwali la malipo au picha ya skrini inachapishwa hadi ithibitishwe na kunaswa ndani ya Bee77777.</div>
+      </div>
+    </article>
+    <article class="game">
+      <div class="game-placeholder">
+        <div class="big">🎲</div>
+        <strong>Mchezo bora 2 — [待确认]</strong>
+        <small>Inasubiri uthibitisho — KOKO atathibitisha michezo 3 bora ya Tanzania.</small>
+      </div>
+      <div class="game-body">
+        <h3>Mchezo bora 2</h3>
+        <p>Hakuna jina la mchezo, mtoa huduma au maelezo bado — hakuna kilichobuniwa hapa.</p>
+        <div class="pending-note">ℹ️ Michezo bora ya Tanzania bado <b>inasubiri uthibitisho</b> na kiongozi wa uendeshaji (KOKO). Hakuna jina la mchezo, mtoa huduma, jedwali la malipo au picha ya skrini inachapishwa hadi ithibitishwe na kunaswa ndani ya Bee77777.</div>
+      </div>
+    </article>
+    <article class="game">
+      <div class="game-placeholder">
+        <div class="big">🃏</div>
+        <strong>Mchezo bora 3 — [待确认]</strong>
+        <small>Inasubiri uthibitisho — KOKO atathibitisha michezo 3 bora ya Tanzania.</small>
+      </div>
+      <div class="game-body">
+        <h3>Mchezo bora 3</h3>
+        <p>Hakuna jina la mchezo, mtoa huduma au maelezo bado — hakuna kilichobuniwa hapa.</p>
+        <div class="pending-note">ℹ️ Michezo bora ya Tanzania bado <b>inasubiri uthibitisho</b> na kiongozi wa uendeshaji (KOKO). Hakuna jina la mchezo, mtoa huduma, jedwali la malipo au picha ya skrini inachapishwa hadi ithibitishwe na kunaswa ndani ya Bee77777.</div>
+      </div>
+    </article>
+    <p style="font-size:12px;color:var(--hint);margin:2px 2px 0;line-height:1.5">Hakuna picha za michezo kwenye ukurasa huu: Tanzania haina picha zilizothibitishwa za skrini za ndani ya mchezo bado, na hakuna picha ya AI inayotumika badala ya picha halisi. Picha halisi zitaongezwa tu baada ya michezo bora kuthibitishwa na kunaswa ndani ya jukwaa la Bee77777.</p>
+  </section>
+  <!-- NEW-USER JOURNEY (static view; live progress lives in the bot) -->
+  <section class="journey" id="journey" aria-labelledby="journeyTitle">
+    <h2 id="journeyTitle">🎯 Misheni za wageni wapya</h2>
+    <p class="j-sub">Siku 7 · Sura 5 · Kazi 16 — pointi na kodi zinafuata muundo wa v5 wa safari ya mtumiaji mpya (rasimu); maendeleo yako, pointi na kodi ziko kwenye Bot.</p>
+    <p class="j-sub">Ukurasa huu ni tuli na hauonyeshi maendeleo yako ya moja kwa moja. Bot haijaundwa bado — kituo cha misheni kitafunguka Bot ikishaundwa [待确认].</p>
+    <p class="j-note">Kituo cha misheni kiko kwenye Bot — kitafunguka Bot ikishaundwa [待确认].</p>
+    <h3>Ch. 1 · Anza: fahamu bidhaa · Jumla ndogo: pointi 65</h3>
+    <ul>
+      <li>⬜ Jiunge na channel rasmi <span class="pts">+5</span></li>
+      <li>⬜ Ongeza Bot na ukamilishe usajili <span class="pts">+50</span><sup>1</sup></li>
+      <li>⬜ Fungua Mini App na uangalie <span class="pts">+5</span></li>
+      <li>⬜ Soma ukurasa wa sheria za zawadi <span class="pts">+5</span></li>
+    </ul>
+    <p class="j-note">Jumla ndogo: pointi 65 · 🎁 Sanduku la Ch. 1: kodi 1 ya kawaida</p>
+    <h3>Ch. 2 · Jaribu: cheza bure · Jumla ndogo: pointi 35</h3>
+    <p class="j-note">Gusa mchezo ili ujaribu. Kuufungua kutoka hapa kunahesabiwa kama jaribio lako hadi tovuti iunganishwe.</p>
+    <ul>
+      <li>⬜ Jaribu mchezo kwenye MiniApp <span class="pts">+10</span></li>
+      <li>⬜ Jaribu michezo 2 zaidi <span class="pts">+20</span> <span class="j-note">(+10 kwa kila mchezo)</span></li>
+      <li>⬜ Shiriki mwingiliano mmoja kwenye channel <span class="pts">+5</span></li>
+    </ul>
+    <p class="j-note">Jumla ndogo: pointi 35</p>
+    <h3>Ch. 3 · Tabia: rudi kila siku · Jumla ndogo: pointi 35</h3>
+    <ul>
+      <li>⬜ Ingia siku 3 mfululizo <span class="pts">+20</span><sup>2</sup></li>
+      <li>⬜ Tazama usiku wa moja kwa moja <span class="pts">+10</span></li>
+      <li>⬜ Kamilisha ukombozi wako wa kwanza wa pointi <span class="pts">kodi 1 ya kawaida</span></li>
+      <li>⏳ Unganisha kiingilio cha huduma kwa wateja — Kiingilio cha huduma kwa wateja cha soko hili bado kinasubiri uthibitisho.</li>
+    </ul>
+    <p class="j-note">Jumla ndogo: pointi 35</p>
+    <h3>Ch. 4 · Amana ya kwanza: sura ya mwisho · Jumla ndogo: pointi 80</h3>
+    <ul>
+      <li>⬜ Weka amana yako ya kwanza (kiwango cha chini kabisa) — [待确认] <span class="pts">kodi 1 ya premium + pointi 50</span></li>
+      <li>⬜ Cheza mchezo 1 ndani ya saa 24 baada ya amana <span class="pts">+20</span></li>
+      <li>⬜ Jifunze mfumo wa VIP <span class="pts">+10</span></li>
+    </ul>
+    <p class="j-note">Jumla ndogo: pointi 80</p>
+    <p class="j-note">⏳ Misheni za amana zinasubiri ishara ya amana: Bot haiwezi kuthibitisha amana bado.</p>
+    <h3>Ch. 5 · Mkazi wa nyuki · Jumla ndogo: pointi 35</h3>
+    <ul>
+      <li>⬜ Mwalike rafiki 1 akamilishe Ch. 1 <span class="pts">+20</span></li>
+      <li>⬜ Jitokeze mara 1 kwenye ubao wa wiki <span class="pts">+15</span><sup>3</sup></li>
+    </ul>
+    <p class="j-note">Jumla ndogo: pointi 35 · 🎁 Zawadi ya kuhitimu: kodi 1 ya premium</p>
+    <p class="j-foot"><sup>1</sup> Kazi 1-2 inalipa +50 kama bonasi ya kuongeza Bot: hailipwi mara mbili.<br><sup>2</sup> Kazi 3-1 hailipi pointi za ziada: +20 zake ni pointi za kuingia kila siku (5+5+10).<br><sup>3</sup> Kazi 5-2 ina thamani ya +15 kwa kila simulator, inasubiri uthibitisho.<br>Kodi hutolewa ndani ya Bot pekee. Ikiwa hakuna kodi zilizopo, kodi yako inabaki inasubiri na itatolewa mara tu kodi zinapopatikana.<br>Jumla kuu: pointi 250. Baada ya ukombozi wa Ch. 3 (−pointi 50), jumla: pointi 200.</p>
+    <p class="j-foot"><strong>Kwa umri wa miaka 18+ pekee. Cheza kwa kuwajibika.</strong></p>
+  </section>
+  <!-- HOW IT WORKS -->
+  <section aria-labelledby="stepsTitle">
+    <div class="sec-head">
+      <h2 id="stepsTitle">Jinsi inavyofanya kazi</h2>
+      <span>Chini ya dakika moja</span>
+    </div>
+    <div class="steps">
+      <div class="step">
+        <div class="step-num">1</div>
+        <div>
+          <h3>Fuata Bot kwa msimbo wako</h3>
+          <p>Gusa “Fuata Bot” — Bot ya Tanzania haijaundwa bado [待确认], kwa hivyo kitufe kinaonyesha taarifa tu kwa sasa. Bot ikishaundwa, itafunguka kwa msimbo wako huo huo (<span class="mono-inline" id="stepCode">tanzania_ads</span> [拟定，待核实]). Bonyeza Anza na ukamilishe usajili kwa hatua 3: <b>Tanzania</b> (nchi isiyobadilika) → <b>ID yako ya mchezo</b> (unaweza kuiruka) → <b>uthibitisho wa umri</b>.</p>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-num">2</div>
+        <div>
+          <h3>Jiunge na channel rasmi</h3>
+          <p>Channel ya Tanzania iko hewani: <a href="https://t.me/Bee77777Tanzania">https://t.me/Bee77777Tanzania</a>. Habari rasmi na shughuli zitachapishwa hapo, na Bot itathibitisha uanachama wako wa channel wakati wa usajili mara tu itakapo undwa na kufanywa msimamizi wa channel.</p>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-num">3</div>
+        <div>
+          <h3>Cheza na urudi wakati wowote</h3>
+          <p>Ingia mchezoni kutoka hapa au kutoka kwa Bot: inabaki kwenye orodha yako ya mazungumzo ya Telegram kama njia ya pili ya kudumu. Kila siku saa 20:00 (Dar es Salaam, [pending]) Bot inatuma shughuli ya siku. Kitufe cha Cheza kinafungua bee77777.com moja kwa moja — <b>[归因未接，裸站链]</b>.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+  <footer>
+    <div class="age">18+</div>
+    <p><strong>Kwa watu wazima wenye umri wa miaka 18+ pekee.</strong></p>
+    <p>Cheza kwa kuwajibika. Bee77777 Tanzania · Rasimu tuli — haijawekwa mtandaoni · Hifadhi inasubiri kuundwa na Ethan · Bot @Bee77777TanzaniaBot (iliyopendekezwa — haijaundwa bado) · Channel https://t.me/Bee77777Tanzania · Shughuli za kila siku 20:00 (Dar es Salaam, [pending]).</p>
+  </footer>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function(){
+  "use strict";
+  var tg = (window.Telegram && window.Telegram.WebApp) ? window.Telegram.WebApp : null;
+
+  /* ---------- Telegram adaptation ---------- */
+  if (tg) {
+    try { tg.ready(); } catch(e){}
+    try { tg.expand(); } catch(e){}
+    var tp = tg.themeParams || {};
+    var root = document.documentElement.style;
+    if (tp.bg_color) root.setProperty('--bg', tp.bg_color);
+    if (tp.secondary_bg_color) root.setProperty('--bg-2', tp.secondary_bg_color);
+    if (tp.text_color) root.setProperty('--text', tp.text_color);
+    if (tp.hint_color) root.setProperty('--hint', tp.hint_color);
+    if (tp.button_color) root.setProperty('--button-bg', tp.button_color);
+    if (tp.button_text_color) root.setProperty('--button-text', tp.button_text_color);
+    if (tp.colorScheme === 'dark' || tg.colorScheme === 'dark') {
+      root.setProperty('--bg-3', 'rgba(255,255,255,0.08)');
+      root.setProperty('--line', 'rgba(255,255,255,0.14)');
+      root.setProperty('--accent-soft', 'rgba(255,255,255,0.08)');
+    }
+  }
+
+  /* ---------- Attribution parsing ---------- */
+  function sanitize(code){
+    if (!code) return null;
+    code = String(code).trim();
+    if (!/^[A-Za-z0-9_-]{1,64}$/.test(code)) return null;
+    return code;
+  }
+  function fromParams(params){
+    if (!params) return null;
+    var v = params.get('tgWebAppStartParam');
+    if (v) return v;
+    var data = params.get('tgWebAppData');
+    if (data) {
+      try {
+        var inner = new URLSearchParams(data);
+        var sp = inner.get('start_param');
+        if (sp) return sp;
+      } catch(e){}
+    }
+    return null;
+  }
+  function readStartParam(){
+    // 1) Telegram initDataUnsafe
+    if (tg && tg.initDataUnsafe && tg.initDataUnsafe.start_param) {
+      var s = sanitize(tg.initDataUnsafe.start_param);
+      if (s) return s;
+    }
+    // 2) Query string
+    try {
+      var q = new URLSearchParams(window.location.search);
+      var fromQ = sanitize(fromParams(q));
+      if (fromQ) return fromQ;
+    } catch(e){}
+    // 3) Hash (#tgWebAppData=...&tgWebAppStartParam=...)
+    try {
+      var hash = window.location.hash ? window.location.hash.replace(/^#/, '') : '';
+      if (hash) {
+        var h = new URLSearchParams(hash);
+        var fromH = sanitize(fromParams(h));
+        if (fromH) return fromH;
+      }
+    } catch(e){}
+    return null;
+  }
+
+  var code = readStartParam();
+  var codeLabel = code ? code : 'no code';
+  var botCode = code ? code : 'bot';
+
+  /* ---------- Visitor + timestamp ---------- */
+  var visitor = 'Visitor';
+  if (tg && tg.initDataUnsafe && tg.initDataUnsafe.user) {
+    var u = tg.initDataUnsafe.user;
+    var name = [u.first_name, u.last_name].filter(Boolean).join(' ').trim();
+    if (name) visitor = name;
+    if (u.username) visitor += ' · @' + u.username;
+    if (name) {
+      var g = document.getElementById('greeting');
+      g.textContent = 'Habari, ' + name.split(' ')[0] + '! Fuata Bot kupokea shughuli za kila siku na kuingia mchezoni kwa mguso mmoja.';
+    }
+  }
+  function pad(n){ return (n < 10 ? '0' : '') + n; }
+  var now = new Date();
+  var stamp = now.getFullYear() + '-' + pad(now.getMonth()+1) + '-' + pad(now.getDate()) + ' ' + pad(now.getHours()) + ':' + pad(now.getMinutes()) + ':' + pad(now.getSeconds());
+
+  document.getElementById('visitorName').textContent = visitor;
+  document.getElementById('visitTime').textContent = stamp;
+  document.getElementById('sourceCode').textContent = codeLabel;
+  document.getElementById('stepCode').textContent = botCode;
+  var statusEl = document.getElementById('attrStatus');
+  if (code) {
+    statusEl.textContent = '✓ Code detected';
+    statusEl.className = 'attr-status ok';
+  } else {
+    statusEl.textContent = 'No campaign code';
+    statusEl.className = 'attr-status none';
+  }
+
+  /* ---------- Link opening (Telegram-aware) ---------- */
+  function openExternal(url){
+    if (tg && typeof tg.openLink === 'function') { tg.openLink(url); return; }
+    window.open(url, '_blank', 'noopener');
+  }
+  function openTelegram(url){
+    if (tg && typeof tg.openTelegramLink === 'function') { tg.openTelegramLink(url); return; }
+    openExternal(url);
+  }
+
+  document.getElementById('playBtn').addEventListener('click', function(){
+    openExternal('https://bee77777.com');
+  });
+  document.getElementById('followBotBtn').addEventListener('click', function(){
+    // Bot not created yet: no Bot link on this page (iron rule). Show notice only.
+    showToast('Bot ya Tanzania haijaundwa bado — [待确认]');
+  });
+  document.getElementById('channelBtn').addEventListener('click', function(){
+    openTelegram('https://t.me/Bee77777Tanzania');
+  });
+
+  /* ---------- Copy buttons ---------- */
+
+  /* ---------- New-user journey links (static page: taps go to the bot) ---------- */
+  var _tgLinks = document.querySelectorAll('[data-tg]');
+  for (var _i = 0; _i < _tgLinks.length; _i++) {
+    (function(el){
+      el.addEventListener('click', function(ev){ ev.preventDefault(); openTelegram(el.getAttribute('href')); });
+    })(_tgLinks[_i]);
+  }
+  var _extLinks = document.querySelectorAll('[data-ext]');
+  for (var _j = 0; _j < _extLinks.length; _j++) {
+    (function(el){
+      el.addEventListener('click', function(ev){ ev.preventDefault(); openExternal(el.getAttribute('href')); });
+    })(_extLinks[_j]);
+  }
+
+  var toast = document.getElementById('toast');
+  var toastTimer = null;
+  function showToast(msg){
+    toast.textContent = msg;
+    toast.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function(){ toast.classList.remove('show'); }, 2200);
+  }
+  function copyText(text, btn){
+    function done(){
+      var old = btn.textContent;
+      btn.textContent = '✓ Copied';
+      btn.classList.add('done');
+      showToast('Copied: ' + (text.length > 42 ? text.slice(0,42) + '…' : text));
+      setTimeout(function(){ btn.textContent = old; btn.classList.remove('done'); }, 2000);
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(done).catch(function(){ fallback(); });
+    } else { fallback(); }
+    function fallback(){
+      var ta = document.createElement('textarea');
+      ta.value = text;
+      ta.style.position = 'fixed'; ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      try { document.execCommand('copy'); done(); }
+      catch(e){ showToast('Copy manually: ' + text); }
+      document.body.removeChild(ta);
+    }
+  }
+  var copyBtns = document.querySelectorAll('[data-copy-target]');
+  for (var i = 0; i < copyBtns.length; i++) {
+    (function(btn){
+      btn.addEventListener('click', function(){
+        var target = document.getElementById(btn.getAttribute('data-copy-target'));
+        if (target) copyText(target.textContent.trim(), btn);
+      });
+    })(copyBtns[i]);
+  }
+})();
+
+</script>
+</body>
+</html>
