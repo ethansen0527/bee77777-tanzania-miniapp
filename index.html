@@ -1,5 +1,4 @@
 <!doctype html>
-<!-- STATIC DRAFT — NOT DEPLOYED. Repo pending creation by Ethan; set menu button and play address only after GitHub Pages deployment. Bot not created yet; no Bot links on this page. -->
 <html lang="sw">
 <head>
 <meta charset="utf-8" />
@@ -193,22 +192,6 @@
   }
   .toast.show{transform:translate(-50%,0);opacity:1}
 
-    /* --- New-user journey (static view; live progress lives in the bot) --- */
-    .journey{margin-top:18px;background:var(--bg-2);border:1px solid var(--line);border-radius:var(--radius);padding:16px}
-    .journey h2{margin:0 0 4px;font-size:19px}
-    .journey .j-sub{color:var(--hint);font-size:13px;line-height:1.5;margin:0 0 12px}
-    .journey h3{margin:16px 0 6px;font-size:16px}
-    .journey ul{margin:6px 0;padding:0;list-style:none}
-    .journey li{padding:7px 0;border-bottom:1px dashed var(--line);font-size:14px;line-height:1.5}
-    .journey li:last-child{border-bottom:0}
-    .journey .pts{font-weight:800;color:var(--accent);white-space:nowrap}
-    .journey .j-note{font-size:12px;color:var(--hint);line-height:1.55;margin:10px 0 0}
-    .journey .j-foot{font-size:12px;color:var(--hint);line-height:1.55;margin:14px 0 0;padding-top:10px;border-top:1px solid var(--line)}
-    .journey .j-cta{margin:12px 0 4px}
-    .journey a{color:var(--accent)}
-    .game-try{margin-top:12px}
-    .game-try .btn{padding:11px 14px;font-size:14px}
-
 </style>
 </head>
 <body>
@@ -218,25 +201,25 @@
   <header class="hero">
     <div class="hero-top">
       <span class="flag" style="background:#1eb53a">🇹🇿 TANZANIA</span>
-      <span class="hero-live"><span class="dot"></span> Official MiniApp (draft — not deployed) · Bot [待建]</span>
+      <span class="hero-live"><span class="dot"></span> Official MiniApp &middot; @Bee77777TanzaniaBot</span>
     </div>
     <h1>Bee77777 <span>Tanzania</span></h1>
-    <p class="lead" id="greeting">Fuata Bot kupokea shughuli za kila siku na kuingia mchezoni kwa mguso mmoja.</p>
+    <p class="lead" id="greeting">Fuata Bot ili kupokea shughuli za kila siku na kuingia mchezoni kwa kubonyeza mara moja.</p>
     <div class="hero-meta">
-      <span class="chip">⚡ Michezo ya chini ya dakika 1</span>
-      <span class="chip">🕗 Shughuli za kila siku · 20:00 (Dar es Salaam, [pending])</span>
+      <span class="chip">⚡ Michezo ya chini ya dakika moja</span>
+      <span class="chip">🕘 Shughuli za kila siku · 19:30 (Dar es Salaam)</span>
       <span class="chip">💱 Sarafu: TZS</span>
     </div>
-    <div class="hero-note">Rasimu tuli — haijawekwa mtandaoni. Thamani <b>zilizopendekezwa, zinasubiri uthibitisho</b>: Bot <b>@Bee77777TanzaniaBot</b> haijaundwa bado, msimbo wa attribution <b>tanzania_ads</b> ni [拟定，待核实], na utumaji wa kila siku saa <b>20:00 (Dar es Salaam)</b> umependekezwa. Channel ya Tanzania iko hewani: https://t.me/Bee77777Tanzania. Hakuna michezo, kiasi, jackpot, kodi, viwango vya mzunguko au viwango vya amana vilivyoandikwa popote kwenye ukurasa huu — vyote ni <b>[待确认]</b>.</div>
+    <div class="hero-note">Bot <b>@Bee77777TanzaniaBot</b> na channel rasmi <b>@Bee77777Tanzania</b> ziko hai. Shughuli za kila siku hutumwa saa <b>19:30 (Dar es Salaam)</b>.</div>
   </header>
 
   <!-- ATTRIBUTION -->
   <div class="attr" id="attrPanel">
     <div class="attr-head">
-      <h2>Your source · Attribution</h2>
-      <span class="attr-status none" id="attrStatus">Checking…</span>
+      <h2>Your source &middot; Attribution</h2>
+      <span class="attr-status none" id="attrStatus">Checking&hellip;</span>
     </div>
-    <div class="code-big" id="sourceCode">—</div>
+    <div class="code-big" id="sourceCode">&mdash;</div>
     <div class="attr-grid">
       <div class="attr-item">
         <label>Visitor</label>
@@ -244,67 +227,113 @@
       </div>
       <div class="attr-item">
         <label>First visit</label>
-        <strong class="mono" id="visitTime">—</strong>
+        <strong class="mono" id="visitTime">&mdash;</strong>
       </div>
     </div>
-    <p class="attr-note">Msimbo huu ulikuja na kiungo chako (<b>startapp</b>) na ndio unaopaswa kuambatana na usajili wako na amana yako ya kwanza. Ikiwa ulikuja bila kiungo cha kampeni, unaonyeshwa kama <b>hakuna msimbo</b>. Fuata Bot kwa msimbo huo huo ili usajili wako ubaki umeunganishwa na kampeni hii.</p>
+    <p class="attr-note">This code came with your link (<b>startapp</b>) and is the one that should accompany your registration and your first deposit. If you came without a campaign link, it shows as <b>no code</b>. Follow the Bot with the same code so your registration stays linked to this campaign.</p>
   </div>
 
   <!-- CTAs -->
   <div class="cta-stack">
-    <button class="btn btn-primary" id="playBtn" type="button">🎮 Cheza sasa</button>
+    <button class="btn btn-primary" id="playBtn" type="button">&#127918; Play now</button>
     <div class="btn-row">
-      <button class="btn btn-secondary" id="followBotBtn" type="button">📢 Fuata Bot</button>
-      <button class="btn btn-ghost" id="channelBtn" type="button">📣 Jiunge na channel</button>
+      <button class="btn btn-secondary" id="followBotBtn" type="button">&#128227; Follow the Bot</button>
+      <button class="btn btn-ghost" id="channelBtn" type="button">&#128226; Join the channel</button>
     </div>
-    <p class="cta-hint">Kitufe cha Cheza kinafungua bee77777.com moja kwa moja — <b>[归因未接，裸站链]</b>. Bot haijaundwa bado, kwa hivyo “Fuata Bot” inaonyesha taarifa tu kwa sasa [待确认]. Jiunge na channel kupokea shughuli za siku.</p>
+    <p class="cta-hint">Kufuata Bot kunakuweka kwenye orodha yake: ndivyo unavyopokea shughuli za kila siku saa 19:30 (Dar es Salaam), hata kama huchezi leo. Channel rasmi @Bee77777Tanzania pia huchapisha shughuli za siku.</p>
   </div>
+
+  <!-- WELCOME & POINTS -->
+  <section aria-labelledby="welcomeTitle">
+    <div class="sec-head">
+      <h2 id="welcomeTitle">Bonasi ya kukaribisha na pointi</h2>
+      <span>Mgeni? Anzia hapa.</span>
+    </div>
+    <div class="panel">
+      <h3>Bonasi ya kukaribisha &mdash; 2,000 TZS</h3>
+      <p>Ipate kupitia DM ya Bot — bonyeza “Fuata Bot”, bonyeza Start, na Bot itakutumia kodi yako ya kukaribisha kwa ujumbe wa faragha. Kodi yenyewe haijachapishwa hapa.</p>
+    </div>
+    <div class="panel">
+      <h3>Pointi</h3>
+      <p><b>+20 pointi</b> kwa kila rafiki unayemwalika — hutolewa baada ya rafiki yako kukaa kwenye channel kwa saa 24.</p>
+      <p>Badilisha pointi zako kwa bonasi:</p>
+      <table>
+        <tr><th>Pointi</th><th>Bonasi</th></tr>
+        <tr><td>100</td><td><b>700 TZS</b></td></tr>
+        <tr><td>200</td><td><b>1,400 TZS</b></td></tr>
+        <tr><td>300</td><td><b>2,100 TZS</b></td></tr>
+      </table>
+      <p>Kiwango cha chini cha kubadilisha ni <b>pointi 100</b>. Bonasi iliyobadilishwa ina <b>turnover ya 20x</b>. Unaweza pia kuongeza salio lako kwa kazi za Earn Cash kwenye tovuti.</p>
+    </div>
+  </section>
+
+  <!-- FIRST DEPOSIT -->
+  <section aria-labelledby="depositTitle">
+    <div class="sec-head">
+      <h2 id="depositTitle">Amana ya kwanza</h2>
+      <span>Viwango 8 · turnover 6x</span>
+    </div>
+    <div class="panel">
+      <table>
+        <tr><th>Amana</th><th>Bonasi</th></tr>
+        <tr><td>TSh 2,000</td><td><b>+377</b></td></tr>
+        <tr><td>TSh 5,000</td><td><b>+1,277</b></td></tr>
+        <tr><td>TSh 10,000</td><td><b>+1,777</b></td></tr>
+        <tr><td>TSh 20,000</td><td><b>+3,377</b></td></tr>
+        <tr><td>TSh 50,000</td><td><b>+7,777</b></td></tr>
+        <tr><td>TSh 100,000</td><td><b>+14,777</b></td></tr>
+        <tr><td>TSh 200,000</td><td><b>+19,777</b></td></tr>
+        <tr><td>TSh 500,000</td><td><b>+43,777</b></td></tr>
+      </table>
+      <p>Njia za malipo: Vodacom, Tigo Pesa, Airtel, Halo Pesa. Chagua njia ya malipo, weka namba yako ya simu, chagua kiasi, kisha bonyeza Deposit.</p>
+    </div>
+  </section>
 
   <!-- GAMES -->
   <section aria-labelledby="gamesTitle">
     <div class="sec-head">
-      <h2 id="gamesTitle">Michezo bora nchini Tanzania</h2>
-      <span>Inasubiri uthibitisho</span>
+      <h2 id="gamesTitle">Michezo maarufu Tanzania</h2>
+      <span>Imethibitishwa na KOKO</span>
     </div>
-
     <article class="game">
       <div class="game-placeholder">
         <div class="big">🎰</div>
-        <strong>Mchezo bora 1 — [待确认]</strong>
-        <small>Inasubiri uthibitisho — KOKO atathibitisha michezo 3 bora ya Tanzania.</small>
+        <strong>Fortune Garuda 1000</strong>
+        <small>Confirmed top game in Tanzania &mdash; in-game screenshot pending.</small>
       </div>
       <div class="game-body">
-        <h3>Mchezo bora 1</h3>
-        <p>Hakuna jina la mchezo, mtoa huduma au maelezo bado — hakuna kilichobuniwa hapa.</p>
-        <div class="pending-note">ℹ️ Michezo bora ya Tanzania bado <b>inasubiri uthibitisho</b> na kiongozi wa uendeshaji (KOKO). Hakuna jina la mchezo, mtoa huduma, jedwali la malipo au picha ya skrini inachapishwa hadi ithibitishwe na kunaswa ndani ya Bee77777.</div>
+        <h3>Fortune Garuda 1000</h3>
+        <p>Miongoni mwa michezo inayochezwa zaidi Tanzania, imethibitishwa na KOKO. Picha halisi ya mchezo bado inasubiri kunaswa ndani ya Bee77777.</p>
       </div>
     </article>
+
     <article class="game">
       <div class="game-placeholder">
         <div class="big">🎲</div>
-        <strong>Mchezo bora 2 — [待确认]</strong>
-        <small>Inasubiri uthibitisho — KOKO atathibitisha michezo 3 bora ya Tanzania.</small>
+        <strong>Lucky Jaguar 500</strong>
+        <small>Confirmed top game in Tanzania &mdash; in-game screenshot pending.</small>
       </div>
       <div class="game-body">
-        <h3>Mchezo bora 2</h3>
-        <p>Hakuna jina la mchezo, mtoa huduma au maelezo bado — hakuna kilichobuniwa hapa.</p>
-        <div class="pending-note">ℹ️ Michezo bora ya Tanzania bado <b>inasubiri uthibitisho</b> na kiongozi wa uendeshaji (KOKO). Hakuna jina la mchezo, mtoa huduma, jedwali la malipo au picha ya skrini inachapishwa hadi ithibitishwe na kunaswa ndani ya Bee77777.</div>
+        <h3>Lucky Jaguar 500</h3>
+        <p>Miongoni mwa michezo inayochezwa zaidi Tanzania, imethibitishwa na KOKO. Picha halisi ya mchezo bado inasubiri kunaswa ndani ya Bee77777.</p>
       </div>
     </article>
+
     <article class="game">
       <div class="game-placeholder">
         <div class="big">🃏</div>
-        <strong>Mchezo bora 3 — [待确认]</strong>
-        <small>Inasubiri uthibitisho — KOKO atathibitisha michezo 3 bora ya Tanzania.</small>
+        <strong>Fortune Coins 2</strong>
+        <small>Confirmed top game in Tanzania &mdash; in-game screenshot pending.</small>
       </div>
       <div class="game-body">
-        <h3>Mchezo bora 3</h3>
-        <p>Hakuna jina la mchezo, mtoa huduma au maelezo bado — hakuna kilichobuniwa hapa.</p>
-        <div class="pending-note">ℹ️ Michezo bora ya Tanzania bado <b>inasubiri uthibitisho</b> na kiongozi wa uendeshaji (KOKO). Hakuna jina la mchezo, mtoa huduma, jedwali la malipo au picha ya skrini inachapishwa hadi ithibitishwe na kunaswa ndani ya Bee77777.</div>
+        <h3>Fortune Coins 2</h3>
+        <p>Miongoni mwa michezo inayochezwa zaidi Tanzania, imethibitishwa na KOKO. Picha halisi ya mchezo bado inasubiri kunaswa ndani ya Bee77777.</p>
       </div>
     </article>
-    <p style="font-size:12px;color:var(--hint);margin:2px 2px 0;line-height:1.5">Hakuna picha za michezo kwenye ukurasa huu: Tanzania haina picha zilizothibitishwa za skrini za ndani ya mchezo bado, na hakuna picha ya AI inayotumika badala ya picha halisi. Picha halisi zitaongezwa tu baada ya michezo bora kuthibitishwa na kunaswa ndani ya jukwaa la Bee77777.</p>
+
+    <p style="font-size:12px;color:var(--hint);margin:2px 2px 0;line-height:1.5">Picha halisi za michezo zitaongezwa baada ya kunaswa ndani ya jukwaa la Bee77777, zikifichwa salio na majina ya watumiaji.</p>
   </section>
+
   <!-- HOW IT WORKS -->
   <section aria-labelledby="stepsTitle">
     <div class="sec-head">
@@ -315,30 +344,31 @@
       <div class="step">
         <div class="step-num">1</div>
         <div>
-          <h3>Fuata Bot kwa msimbo wako</h3>
-          <p>Gusa “Fuata Bot” — Bot ya Tanzania haijaundwa bado [待确认], kwa hivyo kitufe kinaonyesha taarifa tu kwa sasa. Bot ikishaundwa, itafunguka kwa msimbo wako huo huo (<span class="mono-inline" id="stepCode">tanzania_ads</span> [拟定，待核实]). Bonyeza Anza na ukamilishe usajili kwa hatua 3: <b>Tanzania</b> (nchi isiyobadilika) → <b>ID yako ya mchezo</b> (unaweza kuiruka) → <b>uthibitisho wa umri</b>.</p>
+          <h3>Fuata Bot na kodi yako</h3>
+          <p>Bonyeza “Fuata Bot”: @Bee77777TanzaniaBot hufunguka na kodi yako ya chanzo (<span class="mono-inline" id="stepCode">—</span>). Bonyeza Start na kamilisha usajili kwa hatua 3: <b>Tanzania</b> (nchi ya kudumu) → <b>ID yako ya mchezo</b> (unaweza kuiruka) → <b>uthibitisho wa umri</b>.</p>
         </div>
       </div>
       <div class="step">
         <div class="step-num">2</div>
         <div>
           <h3>Jiunge na channel rasmi</h3>
-          <p>Channel ya Tanzania iko hewani: <a href="https://t.me/Bee77777Tanzania">https://t.me/Bee77777Tanzania</a>. Habari rasmi na shughuli zitachapishwa hapo, na Bot itathibitisha uanachama wako wa channel wakati wa usajili mara tu itakapo undwa na kufanywa msimamizi wa channel.</p>
+          <p>Habari rasmi na shughuli za Tanzania huchapishwa kwenye @Bee77777Tanzania, na Bot huthibitisha uanachama wako wa channel wakati wa usajili.</p>
         </div>
       </div>
       <div class="step">
         <div class="step-num">3</div>
         <div>
-          <h3>Cheza na urudi wakati wowote</h3>
-          <p>Ingia mchezoni kutoka hapa au kutoka kwa Bot: inabaki kwenye orodha yako ya mazungumzo ya Telegram kama njia ya pili ya kudumu. Kila siku saa 20:00 (Dar es Salaam, [pending]) Bot inatuma shughuli ya siku. Kitufe cha Cheza kinafungua bee77777.com moja kwa moja — <b>[归因未接，裸站链]</b>.</p>
+          <h3>Cheza na rudi wakati wowote</h3>
+          <p>Ingia mchezoni kutoka hapa au kutoka kwa Bot: inabaki kwenye orodha yako ya Telegram kama njia ya pili ya kudumu. Kila siku saa 19:30 (Dar es Salaam) Bot hutuma shughuli ya siku.</p>
         </div>
       </div>
     </div>
   </section>
+
   <footer>
     <div class="age">18+</div>
-    <p><strong>Kwa watu wazima wenye umri wa miaka 18+ pekee.</strong></p>
-    <p>Cheza kwa kuwajibika. Bee77777 Tanzania · Rasimu tuli — haijawekwa mtandaoni · Hifadhi inasubiri kuundwa na Ethan · Bot @Bee77777TanzaniaBot (iliyopendekezwa — haijaundwa bado) · Channel https://t.me/Bee77777Tanzania · Shughuli za kila siku 20:00 (Dar es Salaam, [pending]).</p>
+    <p><strong>For adults 18+ only.</strong></p>
+    <p>Cheza kwa uwajibikaji. Bee77777 Tanzania · Bot rasmi @Bee77777TanzaniaBot · Channel @Bee77777Tanzania · Shughuli za kila siku saa 19:30 (Dar es Salaam).</p>
   </footer>
 </div>
 
@@ -372,7 +402,7 @@
   function sanitize(code){
     if (!code) return null;
     code = String(code).trim();
-    if (!/^[A-Za-z0-9_-]{1,64}$/.test(code)) return null;
+    if (!/^[A-Za-z0-9_-]{1,512}$/.test(code)) return null;
     return code;
   }
   function fromParams(params){
@@ -415,7 +445,7 @@
 
   var code = readStartParam();
   var codeLabel = code ? code : 'no code';
-  var botCode = code ? code : 'bot';
+  var botCode = (code && code.length <= 64) ? code : 'bot';
 
   /* ---------- Visitor + timestamp ---------- */
   var visitor = 'Visitor';
@@ -426,7 +456,7 @@
     if (u.username) visitor += ' · @' + u.username;
     if (name) {
       var g = document.getElementById('greeting');
-      g.textContent = 'Habari, ' + name.split(' ')[0] + '! Fuata Bot kupokea shughuli za kila siku na kuingia mchezoni kwa mguso mmoja.';
+      g.textContent = 'Hello, ' + name.split(' ')[0] + '! Follow the Bot to receive the daily activities and enter the game in one tap.';
     }
   }
   function pad(n){ return (n < 10 ? '0' : '') + n; }
@@ -460,28 +490,13 @@
     openExternal('https://bee77777.com');
   });
   document.getElementById('followBotBtn').addEventListener('click', function(){
-    // Bot not created yet: no Bot link on this page (iron rule). Show notice only.
-    showToast('Bot ya Tanzania haijaundwa bado — [待确认]');
+    openTelegram('https://t.me/Bee77777TanzaniaBot?start=' + encodeURIComponent(botCode));
   });
   document.getElementById('channelBtn').addEventListener('click', function(){
     openTelegram('https://t.me/Bee77777Tanzania');
   });
 
   /* ---------- Copy buttons ---------- */
-
-  /* ---------- New-user journey links (static page: taps go to the bot) ---------- */
-  var _tgLinks = document.querySelectorAll('[data-tg]');
-  for (var _i = 0; _i < _tgLinks.length; _i++) {
-    (function(el){
-      el.addEventListener('click', function(ev){ ev.preventDefault(); openTelegram(el.getAttribute('href')); });
-    })(_tgLinks[_i]);
-  }
-  var _extLinks = document.querySelectorAll('[data-ext]');
-  for (var _j = 0; _j < _extLinks.length; _j++) {
-    (function(el){
-      el.addEventListener('click', function(ev){ ev.preventDefault(); openExternal(el.getAttribute('href')); });
-    })(_extLinks[_j]);
-  }
 
   var toast = document.getElementById('toast');
   var toastTimer = null;
@@ -523,7 +538,6 @@
     })(copyBtns[i]);
   }
 })();
-
 </script>
 </body>
 </html>
